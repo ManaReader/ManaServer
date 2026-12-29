@@ -9,7 +9,7 @@ import tarfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = "packages/manashelf_server"
+SERVER = "packages/manaserver"
 # Review every input. This also excludes local .env files, state, keys,
 # example content, tests, generated files and unrelated application assets.
 INPUTS = (
@@ -17,7 +17,7 @@ INPUTS = (
     "compose.pull.yaml",
     "compose.private.yaml",
     "LICENSE",
-    "assets/manashelf.png",
+    "assets/manaserver.png",
     "assets/fonts/dm-sans.ttf",
     "assets/fonts/fraunces.ttf",
     "site/assets/fonts/dm-sans-LICENSE.txt",
@@ -39,7 +39,7 @@ INPUTS = (
     f"{SERVER}/Dockerfile.dockerignore",
     f"{SERVER}/pubspec.yaml",
     f"{SERVER}/pubspec.lock",
-    f"{SERVER}/bin/shelf.dart",
+    f"{SERVER}/bin/manaserver.dart",
     f"{SERVER}/lib/admin.dart",
     f"{SERVER}/lib/connections.dart",
     f"{SERVER}/lib/library.dart",

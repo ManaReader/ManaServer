@@ -24,7 +24,7 @@ def send(path, body=None, token=None, status=200):
     c.connect()
     if sha256(c.sock.getpeercert(True)).hexdigest() != fingerprint:
         raise ValueError("The console certificate changed")
-    headers = {"X-ManaShelf": "1", "Content-Type": "application/json",
+    headers = {"X-ManaServer": "1", "Content-Type": "application/json",
                "Origin": f"https://{host}:{port}"}
     if token:
         headers["Authorization"] = "Bearer " + token

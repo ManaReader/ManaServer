@@ -5,10 +5,10 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:manashelf_server/connections.dart';
-import 'package:manashelf_server/library.dart';
-import 'package:manashelf_server/server.dart';
-import 'package:manashelf_server/web.dart';
+import 'package:manaserver/connections.dart';
+import 'package:manaserver/library.dart';
+import 'package:manaserver/server.dart';
+import 'package:manaserver/web.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -19,7 +19,7 @@ void main() {
   late WebConsole web;
 
   setUp(() async {
-    root = Directory.systemTemp.createTempSync('manashelf-web-');
+    root = Directory.systemTemp.createTempSync('manaserver-web-');
     data = root.createTempSync('state');
     books = root.createTempSync('books');
     host = await HeadlessShelf.start(library: books, data: data, port: 0);
@@ -57,7 +57,7 @@ void main() {
     final req = await client.postUrl(url);
     req.headers.contentType = ContentType.json;
     if (token != null) req.headers.set('Authorization', 'Bearer $token');
-    if (header) req.headers.set('X-ManaShelf', '1');
+    if (header) req.headers.set('X-ManaServer', '1');
     req.headers.set('Origin', origin ?? url.origin);
     final bytes = utf8.encode(jsonEncode(args));
     req.contentLength = bytes.length;

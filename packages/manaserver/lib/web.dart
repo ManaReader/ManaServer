@@ -87,7 +87,7 @@ class WebConsole {
     '/': 'index.html',
     '/app.css': 'app.css',
     '/app.js': 'app.js',
-    '/mark.png': 'manashelf.png',
+    '/mark.png': 'manaserver.png',
     '/sans.ttf': 'dm-sans.ttf',
     '/title.ttf': 'fraunces.ttf',
   };
@@ -522,7 +522,8 @@ class WebConsole {
             'same-origin',
           }.contains(req.headers.value('Sec-Fetch-Site')) ||
           req.headers.contentType?.mimeType != 'application/json' ||
-          req.headers.value('X-ManaShelf') != '1') {
+          (req.headers.value('X-ManaServer') != '1' &&
+              req.headers.value('X-ManaShelf') != '1')) {
         throw const _Failure(403, 'Open ManaServer directly.');
       }
       if (req.contentLength < 0 || req.contentLength > 16384) {

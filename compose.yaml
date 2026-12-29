@@ -3,7 +3,7 @@ services:
   manaserver:
     build:
       context: .
-      dockerfile: packages/manashelf_server/Dockerfile
+      dockerfile: packages/manaserver/Dockerfile
     image: manaserver:0.4.0
     depends_on:
       ollama:

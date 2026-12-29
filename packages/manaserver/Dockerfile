@@ -1,12 +1,12 @@
 FROM dart:3.12.1 AS builder
-WORKDIR /src/packages/manashelf_server
+WORKDIR /src/packages/manaserver
 COPY packages/mana_core/pubspec.yaml ../mana_core/
-COPY packages/manashelf_server/pubspec.yaml packages/manashelf_server/pubspec.lock ./
+COPY packages/manaserver/pubspec.yaml packages/manaserver/pubspec.lock ./
 RUN dart pub get --enforce-lockfile --no-precompile
 COPY packages/mana_core/lib/*.dart ../mana_core/lib/
-COPY packages/manashelf_server/lib/*.dart lib/
-COPY packages/manashelf_server/bin/shelf.dart bin/
-RUN dart compile exe bin/shelf.dart -o /manaserver \
+COPY packages/manaserver/lib/*.dart lib/
+COPY packages/manaserver/bin/manaserver.dart bin/
+RUN dart compile exe bin/manaserver.dart -o /manaserver \
  && mkdir -p /empty/data /empty/books /empty/tmp \
  && chown 10001:10001 /empty/data /empty/tmp \
  && chmod 700 /empty/data /empty/tmp
@@ -20,8 +20,8 @@ LABEL org.opencontainers.image.title="ManaServer" \
 COPY --from=builder /runtime/ /
 COPY --from=builder --chown=10001:10001 /empty/ /
 COPY --from=builder /manaserver /manaserver
-COPY packages/manashelf_server/web/index.html packages/manashelf_server/web/app.css packages/manashelf_server/web/app.js /web/
-COPY assets/manashelf.png assets/fonts/dm-sans.ttf assets/fonts/fraunces.ttf /web/
+COPY packages/manaserver/web/index.html packages/manaserver/web/app.css packages/manaserver/web/app.js /web/
+COPY assets/manaserver.png assets/fonts/dm-sans.ttf assets/fonts/fraunces.ttf /web/
 COPY site/assets/fonts/dm-sans-LICENSE.txt site/assets/fonts/fraunces-LICENSE.txt /licenses/
 COPY LICENSE /licenses/ManaServer-LICENSE
 USER 10001:10001

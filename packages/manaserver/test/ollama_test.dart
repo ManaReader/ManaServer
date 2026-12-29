@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:manashelf_server/ollama.dart';
+import 'package:manaserver/ollama.dart';
 import 'package:test/test.dart';
 
 void main() {

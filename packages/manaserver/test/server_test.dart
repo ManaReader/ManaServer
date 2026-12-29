@@ -4,9 +4,9 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:mana_core/wifi_identity.dart';
-import 'package:manashelf_server/admin.dart';
-import 'package:manashelf_server/server.dart';
-import 'package:manashelf_server/web.dart';
+import 'package:manaserver/admin.dart';
+import 'package:manaserver/server.dart';
+import 'package:manaserver/web.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -61,7 +61,7 @@ void main() {
   }
 
   setUp(() async {
-    root = Directory.systemTemp.createTempSync('manashelf-host-');
+    root = Directory.systemTemp.createTempSync('manaserver-host-');
     books = root.createTempSync('public-');
     data = root.createTempSync('data-');
     server = await HeadlessShelf.start(library: books, data: data, port: 0);

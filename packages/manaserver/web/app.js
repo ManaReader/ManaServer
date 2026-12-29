@@ -161,7 +161,7 @@ async function api(action, args = {}, signal) {
     keepalive: action === 'logout',
     headers: {
       'Content-Type': 'application/json',
-      'X-ManaShelf': '1',
+      'X-ManaServer': '1',
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
     },
     body: JSON.stringify(args),

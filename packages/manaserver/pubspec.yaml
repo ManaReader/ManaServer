@@ -1,4 +1,4 @@
-name: manashelf_server
+name: manaserver
 description: ManaServer with a local HTTPS console, Ollama and paired reader sync.
 version: 0.4.0
 publish_to: none

@@ -120,7 +120,7 @@ For SMB, mount the share read-only on Linux and use it as a library folder. The 
 ## Pair Mana Reader
 
 1. In the browser choose **Devices → Pair reader**. The invitation lasts two minutes.
-2. In Mana Reader choose **Library settings → Wi-Fi sync → Scan ManaShelf QR code**. Scan the browser’s QR code. Verify the displayed reader ID, set a recognizable name and choose **Allow reader** in the browser.
+2. In Mana Reader choose **Library settings → Wi-Fi sync → Scan ManaServer QR code**. Scan the browser’s QR code. Verify the displayed reader ID, set a recognizable name and choose **Allow reader** in the browser.
 3. If you are using the same tablet or have no camera, choose **Enter PC address manually**. Enter the Linux host address, for example `192.168.1.20:49736`. Choose **Connect to PC**. Compare the entire code on both screens. Only when they match, allow the reader in the browser and tap **Codes match · connect** in the app.
 4. Use **PC library** in Mana Reader to browse series and download books. A reader remembers one host at a time.
 

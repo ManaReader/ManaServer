@@ -1,6 +1,6 @@
 # ManaServer
 
-Manage your library from a PC or tablet. Browse series by cover, set private folder permissions, import books through Connections and pair devices for reading and sync.
+Manage your library from a PC or tablet. Browse series by cover, set private folder permissions, import books through Connections and pair devices for reading and sync. This repository contains the [headless Linux edition of ManaServer](https://www.manareader.com/server/). The [Windows edition](https://www.manareader.com/windows/) shares a window with Mana Reader.
 
 ## Quick start
 

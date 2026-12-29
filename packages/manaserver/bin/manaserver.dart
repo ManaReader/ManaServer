@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:manashelf_server/server.dart';
-import 'package:manashelf_server/admin.dart';
-import 'package:manashelf_server/ollama.dart';
-import 'package:manashelf_server/web.dart';
+import 'package:manaserver/server.dart';
+import 'package:manaserver/admin.dart';
+import 'package:manaserver/ollama.dart';
+import 'package:manaserver/web.dart';
 
 const _socket = '/tmp/manaserver-admin.sock';
 final _address = InternetAddress(_socket, type: InternetAddressType.unix);

@@ -60,9 +60,9 @@ test "$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/private"}}{{.
 docker export "$container" | python3 -c '
 import sys, tarfile
 from pathlib import Path
-web = {f"web/{name}": Path("packages/manashelf_server/web", name)
+web = {f"web/{name}": Path("packages/manaserver/web", name)
        for name in ["index.html", "app.js", "app.css"]}
-web["web/manashelf.png"] = Path("assets/manashelf.png")
+web["web/manaserver.png"] = Path("assets/manaserver.png")
 for name in ["dm-sans.ttf", "fraunces.ttf"]:
     web["web/" + name] = Path("assets/fonts", name)
 with tarfile.open(fileobj=sys.stdin.buffer, mode="r|*") as root:
