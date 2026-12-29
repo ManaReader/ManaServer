@@ -1,0 +1,27 @@
+name: Check the Mana Server Docker Official Image proposal
+on:
+  push:
+    branches: ['docker-official/0.5']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the released Dart application with the supported SDK
+        run: |
+          docker run --rm --mount "type=bind,source=$PWD/packages,target=/packages" \
+            --workdir /packages/manaserver --entrypoint /bin/sh dart:3 \
+            -ec 'dart --version && dart pub get --enforce-lockfile && dart test'
+      - name: Verify the empty image, web login, pairing and Ollama integration
+        run: bash tool/test-headless.sh

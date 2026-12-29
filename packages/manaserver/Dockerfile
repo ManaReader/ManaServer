@@ -1,4 +1,4 @@
-FROM dart:3.12.1 AS builder
+FROM dart:3 AS builder
 WORKDIR /src/packages/manaserver
 COPY packages/mana_core/pubspec.yaml ../mana_core/
 COPY packages/manaserver/pubspec.yaml packages/manaserver/pubspec.lock ./
