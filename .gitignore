@@ -1,0 +1,17 @@
+build/
+.dart_tool/
+.packages
+.pub-cache/
+node_modules/
+.env
+.env.*
+/books/
+/private/
+/data/
+/tls/
+/ollama-data/
+*.key
+*.pem
+*.crt
+compose.override.yaml
+compose.tls.yaml
