@@ -6,21 +6,21 @@ Manage your library from a PC or tablet. Browse series by cover, set private fol
 
 ## Quick start
 
-Use Docker Compose on Linux AMD64 or ARM64. On a fresh installation, this downloads [Mana Server](https://github.com/ManaReader/ManaServer/pkgs/container/manaserver) and the required [Ollama](https://docs.ollama.com/docker) service. The server starts with an empty library. Existing users should [preserve their data volume](docs/headless-linux.md#upgrade-an-existing-library).
+On Linux AMD64 or ARM64, run this with a recent [Docker Compose](https://docs.docker.com/compose/how-tos/oci-artifact/). It downloads and starts [Mana Server](https://github.com/ManaReader/ManaServer/pkgs/container/manaserver) and the required [Ollama](https://docs.ollama.com/docker) service. No account or setup file needed.
 
 ```sh
-mkdir manaserver && cd manaserver && mkdir books &&
-  curl -fsSL https://raw.githubusercontent.com/ManaReader/ManaServer/main/compose.pull.yaml -o compose.yaml &&
-  docker compose up -d --pull always --wait manaserver ollama
+docker compose -f oci://ghcr.io/manareader/manaserver:compose up --wait
 ```
+
+The new library starts empty and only the Docker host can connect by default. For a NAS, PC or tablet, [set the LAN address](docs/headless-linux.md#start-a-new-server). To scan a library on disk, use the [books folder setup](docs/headless-linux.md#install-with-a-books-folder). Existing installations should [keep their original data volume](docs/headless-linux.md#upgrade-an-existing-library).
 
 Request a one-time console code on the Docker host.
 
 ```sh
-docker compose exec manaserver /manaserver login
+docker exec manaserver /manaserver login
 ```
 
-Open **https://127.0.0.1:49737** on that host. Compare the certificate fingerprint with the terminal output before entering the code.
+Open **https://127.0.0.1:49737** on that host or use the configured LAN address. Compare the certificate fingerprint with the terminal output before entering the code. Use **Connections** to import books.
 
 ## Connect your library and devices
 
@@ -31,4 +31,4 @@ Open **https://127.0.0.1:49737** on that host. Compare the certificate fingerpri
 
 ## Releases
 
-The [release workflow](https://github.com/ManaReader/ManaServer/actions/workflows/publish-manaserver.yml) tests the server and its Ollama dependency on both architectures. It checks the empty runtime image before publishing the versioned tag and `latest`. Run `bash tool/test-headless.sh` on Linux with Docker Compose to test a disposable installation locally.
+The [release workflow](https://github.com/ManaReader/ManaServer/actions/workflows/publish-manaserver.yml) tests the server and its Ollama dependency on both architectures. It checks the empty runtime image before publishing the versioned tag and `latest`. The [Compose workflow](https://github.com/ManaReader/ManaServer/actions/workflows/publish-compose.yml) checks an anonymous install of the versioned package before promoting it to `:compose`. Run `bash tool/test-headless.sh` on Linux with Docker Compose to test a disposable installation locally.
