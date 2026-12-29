@@ -1,10 +1,10 @@
-# ManaServer
+# Mana Server
 
-Manage your library from a PC or tablet. Browse series by cover, set private folder permissions, import books through Connections and pair devices for reading and sync. This repository contains the [headless Linux edition of ManaServer](https://www.manareader.com/server/). The [Windows edition](https://www.manareader.com/windows/) shares a window with Mana Reader.
+Manage your library from a PC or tablet. Browse series by cover, set private folder permissions, import books through Connections and pair devices for reading and sync. This repository contains the [headless Linux edition of Mana Server](https://www.manareader.com/server/). The [Windows edition](https://www.manareader.com/windows/) shares a window with Mana Reader.
 
 ## Quick start
 
-Use Docker Compose on Linux AMD64 or ARM64. On a fresh installation, this downloads [ManaServer](https://github.com/ManaReader/ManaServer/pkgs/container/manaserver) and the required [Ollama](https://docs.ollama.com/docker) service. The server starts with an empty library. Existing users should [preserve their data volume](docs/headless-linux.md#upgrade-an-existing-library).
+Use Docker Compose on Linux AMD64 or ARM64. On a fresh installation, this downloads [Mana Server](https://github.com/ManaReader/ManaServer/pkgs/container/manaserver) and the required [Ollama](https://docs.ollama.com/docker) service. The server starts with an empty library. Existing users should [preserve their data volume](docs/headless-linux.md#upgrade-an-existing-library).
 
 ```sh
 mkdir manaserver && cd manaserver && mkdir books &&
